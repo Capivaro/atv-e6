@@ -443,12 +443,12 @@ public class Screen extends JFrame {
         
         if (precoTotal > saldoDisponivel) {
             precoTotalLabel.setForeground(Color.RED);
-            saldoLabel.setText("⚠️ Saldo insuficiente! Disponível: R$ " + String.format("%.2f", saldoDisponivel));
+            saldoLabel.setText("Saldo insuficiente! Disponível: R$ " + String.format("%.2f", saldoDisponivel));
             saldoLabel.setForeground(Color.RED);
         } else {
             precoTotalLabel.setForeground(new Color(0, 150, 0));
             double resto = saldoDisponivel - precoTotal;
-            saldoLabel.setText("✅ Saldo suficiente. Restante: R$ " + String.format("%.2f", resto));
+            saldoLabel.setText("Saldo suficiente. Restante: R$ " + String.format("%.2f", resto));
             saldoLabel.setForeground(new Color(0, 150, 0));
         }
     }
@@ -464,7 +464,7 @@ public class Screen extends JFrame {
             salvarSaldoNoBanco();
             atualizarPrecoTotal();
             JOptionPane.showMessageDialog(this, 
-                "✅ Saldo atualizado com sucesso!\nNovo saldo: R$ " + String.format("%.2f", saldoDisponivel),
+                "Saldo atualizado com sucesso!\nNovo saldo: R$ " + String.format("%.2f", saldoDisponivel),
                 "Sucesso",
                 JOptionPane.INFORMATION_MESSAGE);
         } catch (NumberFormatException e) {

@@ -1,121 +1,94 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" 
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
+
     <groupId>com.mycompany</groupId>
     <artifactId>pratonatelaw</artifactId>
     <version>1.0-SNAPSHOT</version>
+
     <packaging>jar</packaging>
-    
-    <name>Prato na Tela - Refatorado</name>
-    <description>Sistema de gerenciamento de receitas - Versão refatorada com princípios SOLID</description>
-    
+
     <properties>
+
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+
+        <maven.compiler.source>11</maven.compiler.source>
+
+        <maven.compiler.target>11</maven.compiler.target>
+
     </properties>
-    
+
     <dependencies>
-        <!-- MySQL Connector/J -->
+
+        <!-- MYSQL -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
             <version>8.0.33</version>
         </dependency>
+
+
+        <!-- JUNIT API -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.9.2</version>
+        </dependency>
+
+
+        <!-- JUNIT ENGINE (OBRIGATÓRIO) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.9.2</version>
+        </dependency>
+
+
+        <!-- JUNIT LAUNCHER (OBRIGATÓRIO PARA MAIN) -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <version>1.9.2</version>
+        </dependency>
+
     </dependencies>
-    
+
     <build>
+
         <plugins>
-            <!-- Compiler Plugin -->
+
             <plugin>
+
                 <groupId>org.apache.maven.plugins</groupId>
+
                 <artifactId>maven-compiler-plugin</artifactId>
+
                 <version>3.11.0</version>
-                <configuration>
-                    <source>17</source>
-                    <target>17</target>
-                </configuration>
+
             </plugin>
-            
-            <!-- Exec Plugin para executar diretamente com mvn exec:java -->
+
+
             <plugin>
+
                 <groupId>org.codehaus.mojo</groupId>
+
                 <artifactId>exec-maven-plugin</artifactId>
+
                 <version>3.1.0</version>
+
                 <configuration>
-                    <mainClass>com.mycompany.pratonatelaw.Main</mainClass>
+
+                    <mainClass>com.mycompany.pratonatelaw.TesteMain</mainClass>
+
                 </configuration>
+
             </plugin>
-            
-            <!-- Jar Plugin para criar JAR executável -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.3.0</version>
-                <configuration>
-                    <archive>
-                        <manifest>
-                            <mainClass>com.mycompany.pratonatelaw.Main</mainClass>
-                            <addClasspath>true</addClasspath>
-                            <classpathPrefix>lib/</classpathPrefix>
-                        </manifest>
-                    </archive>
-                </configuration>
-            </plugin>
-            
-            <!-- Dependency Plugin para copiar dependências -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.5.0</version>
-                <executions>
-                    <execution>
-                        <id>copy-dependencies</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>copy-dependencies</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
-                            <overWriteReleases>false</overWriteReleases>
-                            <overWriteSnapshots>false</overWriteSnapshots>
-                            <overWriteIfNewer>true</overWriteIfNewer>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            
-            <!-- Surefire Plugin para testes (opcional) -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.0.0-M9</version>
-            </plugin>
+
         </plugins>
-        
-        <!-- Recursos adicionais -->
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
-        </resources>
+
     </build>
-    
-    <!-- Informações do projeto -->
-    <organization>
-        <name>MyCompany</name>
-        <url>https://www.mycompany.com</url>
-    </organization>
-    
-    <developers>
-        <developer>
-            <id>developer</id>
-            <name>Developer Name</name>
-            <email>developer@mycompany.com</email>
-        </developer>
-    </developers>
+
 </project>
